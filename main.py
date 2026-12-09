@@ -28,11 +28,12 @@ def solve(inp):
             for target in targets:
                 answers[(source, target)] = 0
             continue
-        distances = {source: 0}
+        distances = [1 << 200] * n
+        distances[source] = 0
         heap = [(0, source)]
         while heap and pending:
             distance, node = heapq.heappop(heap)
-            if distance != distances.get(node):
+            if distance != distances[node]:
                 continue
             if node in pending:
                 answers[(source, node)] = distance
@@ -41,7 +42,7 @@ def solve(inp):
                     break
             for neighbor, weight in graph[node]:
                 candidate = distance + weight
-                if candidate < distances.get(neighbor, 1 << 200):
+                if candidate < distances[neighbor]:
                     distances[neighbor] = candidate
                     heapq.heappush(heap, (candidate, neighbor))
         for target in pending:
